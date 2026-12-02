@@ -42,7 +42,7 @@ export default async function Home({
                         src={item.show.image?.medium || 'https://placehold.co/210x295?text=No+Image'} 
                         alt={item.show.name} 
                         fill
-                        className="object-cover" 
+                        className="object-cover transition-transform duration-300 hover:scale-105" 
                     />
                     </div>
                 <h3 className="text-white mt-2 font-bold text-center">{item.show.name}</h3>
