@@ -31,7 +31,7 @@ export default function Registr() {
     }
 
     return (
-        <>
+        <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-8">
             {error && <p className="text-red-400">{error}</p>}
             <form 
             action="#" 
@@ -59,6 +59,6 @@ export default function Registr() {
                     {loading ? 'Создаем' : 'Зарегистрироваться'}
                     </button>
             </form>
-        </>
+        </div>
     )
 }
