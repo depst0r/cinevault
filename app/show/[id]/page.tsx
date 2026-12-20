@@ -2,6 +2,7 @@ export const instant = false
 
 import Link from "next/link"
 
+import ShowActions from "@/components/ShowActions"
 
 export default async function Movie({
     params 
@@ -25,6 +26,11 @@ export default async function Movie({
                 </div>
                 <div className="flex-1 flex flex-col gap-4">
                     <h1 className="text-4xl font-bold">{data.name}</h1>
+                    <ShowActions 
+                        showId={data.id} 
+                        showName={data.name} 
+                        showImage={data.image?.medium ?? null} 
+                        />
                     <div className="flex flex-wrap gap-3 items-center text-sm">
                     <span className="bg-yellow-500 text-black px-2 py-1 rounded font-bold">⭐ {data.rating?.average}</span>
                     <span className="text-slate-400">Премьера: {data.premiered || 'Неизвестно'}</span>
