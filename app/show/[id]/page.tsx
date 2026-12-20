@@ -4,6 +4,8 @@ import Link from "next/link"
 
 import ShowActions from "@/components/ShowActions"
 
+import { createClient } from "@/lib/supabase/server"
+
 export default async function Movie({
     params 
 } : {
@@ -15,6 +17,10 @@ export default async function Movie({
     const res = await fetch(`https://api.tvmaze.com/shows/${id}`)
 
     const data = await res.json()
+
+    const supabase = await createClient()
+
+    const { data: { user } } = await supabase.auth.getUser()
 
     return (
 
@@ -30,6 +36,7 @@ export default async function Movie({
                         showId={data.id} 
                         showName={data.name} 
                         showImage={data.image?.medium ?? null} 
+                        isAuth={!!user}
                         />
                     <div className="flex flex-wrap gap-3 items-center text-sm">
                     <span className="bg-yellow-500 text-black px-2 py-1 rounded font-bold">⭐ {data.rating?.average}</span>
