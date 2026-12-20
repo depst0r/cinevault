@@ -1,16 +1,18 @@
 'use client'
 import { useState } from "react"
 import { createClient } from "@/lib/supabase/client"
+import Link from "next/link"
 
 type Props = {
     showId: number,
     showName: string,
-    showImage: string | null
+    showImage: string | null,
+    isAuth: boolean 
 }
 
 type Status = 'watchlist' |'watched'
 
-export default function ShowActions({ showId, showName, showImage }: Props) {
+export default function ShowActions({ showId, showName, showImage, isAuth }: Props) {
 
     const [loading, setLoading] = useState(false)
     const [message, setMessage] = useState('')
@@ -51,17 +53,27 @@ export default function ShowActions({ showId, showName, showImage }: Props) {
 
     return (
         <>
-        {message && <p>{message}</p>}
-        <button
-            className="px-3 py-1 bg-slate-700 rounded disabled:opacity-50 cursor-pointer"
-            onClick={() => handleAdd('watchlist')}
-            disabled={loading}
-        >Хочу посмотреть</button>
-        <button
-            className="px-3 py-1 bg-slate-700 rounded disabled:opacity-50 cursor-pointer"
-            onClick={() => handleAdd('watched')}
-            disabled={loading}
-        >Просмотрено</button>
+            {message && <p className="text-sm text-slate-300">{message}</p>}
+            {isAuth ? (
+                <>
+                <button
+                    className="px-3 py-1 bg-slate-700 rounded disabled:opacity-50 cursor-pointer"
+                    onClick={() => handleAdd('watchlist')}
+                    disabled={loading}
+                >
+                    Хочу посмотреть
+                </button>
+                <button
+                    className="px-3 py-1 bg-slate-700 rounded disabled:opacity-50 cursor-pointer"
+                    onClick={() => handleAdd('watched')}
+                    disabled={loading}
+                >
+                    Просмотрено
+                </button>
+                </>
+            ) : (
+                <Link href="/login">Войти</Link>
+            ) }
         </>
     )
 

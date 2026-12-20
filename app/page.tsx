@@ -31,6 +31,7 @@ export default async function Home({
         <>
         <div className="p-8 flex items-center justify-center">
         <FilterBar q={q}/>
+        <Link href="/my" className="text-blue-400 hover:text-blue-300">Мои сериалы</Link>
         <SearchBar/>
         </div>
         <main className="p-8 grid grid-cols-2 md:grid-cols-4 gap-4">
