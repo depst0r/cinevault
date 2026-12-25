@@ -7,6 +7,7 @@ import Link from "next/link"
 import FilterBar from "@/components/FilterBar"
 
 import SearchBar from "@/components/SearchBar"
+import LogoutButton from "@/components/LogoutButton"
 
 export default async function Home({
     searchParams 

@@ -19,6 +19,6 @@ export default function LogoutButton() {
     }
 
     return (
-        <button onClick={handleLogout} className="px-3 py-1 bg-slate-700 rounded disabled:opacity-50 cursor-pointer">Выйти</button>
+        <button onClick={handleLogout} className="px-4 py-2 rounded-full bg-slate-800 text-white hover:bg-slate-700 transition-colors text-sm">Выйти</button>
     )
 }
