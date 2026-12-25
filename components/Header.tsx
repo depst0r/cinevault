@@ -1,0 +1,13 @@
+import { createClient } from "@/lib/supabase/server";
+
+export default async function Header(){
+
+    const supabase = await createClient()
+
+    const { data: { user } } = await supabase.auth.getUser()
+
+
+    return (
+        
+    )
+};
